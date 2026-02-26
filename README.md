@@ -1,8 +1,8 @@
 # waytunnel
 
-**Dev tunnel for vibe coding on the go — like Expo, but for any project.**
+**Dev tunnel for mobile testing, PWA development, and coding on the go.**
 
-Expose any local server with an HTTPS tunnel and QR code. Start any dev server, scan from your phone, test instantly. One command.
+Expose any local dev server with an HTTPS tunnel and QR code. Test on your phone, develop PWAs with real HTTPS, or code from anywhere. One command.
 
 ```bash
 npx waytunnel
@@ -16,7 +16,17 @@ npx waytunnel
   Tunnel:   https://random-name.trycloudflare.com
   Provider: cloudflare
 
-  [QR CODE]
+  █▀▀▀▀▀▀▀█ ▀▀▀█▀█ █▀▀▀▀▀▀▀█
+  █ █▀▀▀█ █ █▀██▀▀ █ █▀▀▀█ █
+  █ █   █ █ ▀█▀▀█▀ █ █   █ █
+  █ ▀▀▀▀▀ █ █ █ █  █ ▀▀▀▀▀ █
+  █▀▀▀█▀█▀▀ ▀ ▀█▀▀ ▀▀█▀▀▀▀▀
+  ▀██▀▀ █▀█▀▀█ ▀▀ █▀▀▀█▀▀█▀
+  █▀▀▀▀▀▀▀█ █▀▀█▀ █ █ ▀ █▀█
+  █ █▀▀▀█ █  ▀█▀█▀ ▀▀▀█▀ ▀▀
+  █ █   █ █ ▀▀▀ ▀█ ██▀▀█▀▀█
+  █ ▀▀▀▀▀ █ █▀ █▀  ▀▀█▀█▀▀▀
+  ▀▀▀▀▀▀▀▀▀ ▀▀▀ ▀▀ ▀▀▀▀▀▀▀▀
 
   Shortcuts:
     q  quit    r  restart    c  copy URL    o  open browser
