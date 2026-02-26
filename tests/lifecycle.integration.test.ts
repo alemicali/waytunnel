@@ -61,15 +61,22 @@ function forceCleanPort(port: number): void {
 }
 
 /** Spawn waytunnel as a direct node process */
-function spawnWaytunnel(args: string[], cwd: string): { proc: ChildProcess; getOutput: () => string } {
+function spawnWaytunnel(args: string[], cwd: string): { proc: ChildProcess; getOutput: () => string; killGroup: (signal?: NodeJS.Signals) => void } {
   let output = "";
   const proc = spawn("node", [BIN, ...args], {
     cwd,
     stdio: "pipe",
+    detached: true,
   });
   proc.stdout?.on("data", (chunk: Buffer) => { output += chunk.toString(); });
   proc.stderr?.on("data", (chunk: Buffer) => { output += chunk.toString(); });
-  return { proc, getOutput: () => output };
+  return {
+    proc,
+    getOutput: () => output,
+    killGroup(signal: NodeJS.Signals = "SIGTERM") {
+      try { process.kill(-proc.pid!, signal); } catch { proc.kill(signal); }
+    },
+  };
 }
 
 // Track for cleanup
@@ -96,7 +103,7 @@ describe("lifecycle: vite project", () => {
     forceCleanPort(port);
 
     // Note: "--" is handled by index.ts before citty sees it
-    const { proc, getOutput } = spawnWaytunnel(
+    const { proc, getOutput, killGroup } = spawnWaytunnel(
       ["--no-qr", "--", "npx", "vite", "--port", String(port), "--host"],
       TEST_PROJECT_DIR,
     );
@@ -110,8 +117,8 @@ describe("lifecycle: vite project", () => {
     const pidsBefore = getPidsOnPort(port);
     expect(pidsBefore.length).toBeGreaterThan(0);
 
-    // Send SIGTERM to waytunnel
-    proc.kill("SIGTERM");
+    // Send SIGTERM to the process group so waytunnel's cleanup runs
+    killGroup("SIGTERM");
 
     // Wait for process to exit
     await new Promise<void>((resolve) => {
@@ -132,7 +139,7 @@ describe("lifecycle: vite project", () => {
   }, 90_000);
 
   it("auto-detects vite and kills cleanly", async () => {
-    const { proc, getOutput } = spawnWaytunnel(["--no-qr"], TEST_PROJECT_DIR);
+    const { proc, getOutput, killGroup } = spawnWaytunnel(["--no-qr"], TEST_PROJECT_DIR);
     activeProc = proc;
 
     // Wait for detection message
@@ -156,8 +163,8 @@ describe("lifecycle: vite project", () => {
 
     const pidsBefore = getPidsOnPort(vitePort);
 
-    // Kill
-    proc.kill("SIGTERM");
+    // Send SIGTERM to the process group so waytunnel's cleanup runs
+    killGroup("SIGTERM");
     await new Promise<void>((resolve) => {
       proc.on("exit", () => resolve());
       setTimeout(resolve, 10000);
@@ -175,7 +182,7 @@ describe("lifecycle: vite project", () => {
     activePort = port;
     forceCleanPort(port);
 
-    const { proc, getOutput } = spawnWaytunnel(
+    const { proc, getOutput, killGroup } = spawnWaytunnel(
       ["--no-qr", "--", "npx", "vite", "--port", String(port), "--host"],
       TEST_PROJECT_DIR,
     );
@@ -189,8 +196,8 @@ describe("lifecycle: vite project", () => {
     const lsBefore = execSync(`node ${BIN} ls 2>&1`, { encoding: "utf-8" });
     expect(lsBefore).toContain(String(port));
 
-    // Kill
-    proc.kill("SIGTERM");
+    // Send SIGTERM to the process group so waytunnel's cleanup runs
+    killGroup("SIGTERM");
     await new Promise<void>((resolve) => {
       proc.on("exit", () => resolve());
       setTimeout(resolve, 10000);
