@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.waytunnel/
+.claude/
+.env
+.env.*
+.DS_Store
+*.log

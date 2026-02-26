@@ -1,0 +1,57 @@
+{
+  "name": "waytunnel",
+  "version": "0.1.0",
+  "description": "Dev tunnel for vibe coding on the go - like Expo, but for any project",
+  "type": "module",
+  "bin": {
+    "waytunnel": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "tunnel",
+    "dev",
+    "pwa",
+    "cloudflare",
+    "localtunnel",
+    "ngrok",
+    "cli",
+    "qrcode"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "c12": "^2.0.1",
+    "chalk": "^5.4.1",
+    "citty": "^0.1.6",
+    "execa": "^9.5.2",
+    "localtunnel": "^2.0.2",
+    "ora": "^8.1.1",
+    "proper-lockfile": "^4.1.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/proper-lockfile": "^4.1.4",
+    "@types/qrcode": "^1.5.5",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
